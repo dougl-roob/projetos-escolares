@@ -1,0 +1,57 @@
+h1, h2 {
+	text-align: center;
+	color:rgb(106,90,205)
+}
+
+h2 {
+	background-color: rgb(255, 255, 255);
+	border-radius: 20px;
+}
+
+section {
+	background-color:rgb(106,90,205);
+	border: 1px solid rgb(238, 238, 238);
+	width: 70%;
+	margin: 30px auto;
+	box-shadow: 0 0 16px rgb(72, 57, 168); /*sombra na horizontal, sombra na vertical e borrão*/
+	padding: 10px; 
+}
+
+table {
+	border: 1px solid rgb(255, 255, 255);
+	border-collapse: collapse;
+	width: 70%;
+	height: 120px;
+	margin: 20px auto;
+	background-color: rgb(106,90,205);
+	text-align: center;
+}
+
+td, th {
+	border: 1px solid rgb(106,90,205);
+}
+
+
+body {
+	font-family: Calibri;
+}
+
+img{
+	border: thin solid; 
+	width:  400px auto; 
+	height: 300px auto;
+}
+
+figure {
+	padding: 4px;
+	margin: auto;
+}
+  
+figcaption {
+	background-color: rgb(255, 255, 255);
+	color: rgb(106,90,205);
+	text-align: center;
+	padding: 5px;
+	font-family: Verdana;
+    font-style:inherit;
+}

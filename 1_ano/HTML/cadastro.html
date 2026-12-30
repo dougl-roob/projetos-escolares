@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulário de Cadastro</title>
+</head>
+<link rel="stylesheet" type="text/css" href="../CSS/CSS cadastro.css" />
+<body>
+    <div class="row"> 
+    <section>
+        <h1>Cadastro</h1>
+        <br>
+        <form>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" required autofocus placeholder="Digite seu nome"><br><br>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" required autofocus placeholder="digite seu email"><br><br>
+        
+        <label for="data_nascimento">Data de Nascimento:</label>
+        <input type="date" id="data_nascimento"><br><br>
+        
+        <label for="data_hora">Data e Hora:</label>
+        <input type="datetime-local" id="data_hora"><br><br>
+        
+        <label for="numero">Número (entre 1 e 10):</label>
+        <input type="number" id="numero" min="1" max="10"><br><br>
+        
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone"required autofocus placeholder="digite seu telefone"><br><br>
+        
+        <label>Escolha uma opção:</label><br>
+            <input type="radio" id="opcao1" name="opcao" value="Opção 1">
+            <label for="opcao1">A cantina e a melhor cantina do mundo?</label><br>
+            
+            <input type="radio" id="opcao2" name="opcao" value="Opção 2">
+            <label for="opcao2">A cantina é a melhor dos continentes?</label><br>
+            
+            <br><label>de onde você é:</label><br>
+          <select>
+                <optgroup label="Grupo 1">
+                    <option value="Opção 1">Araraquara</option>
+                    <option value="Opção 2">São Carlos</option>
+                </optgroup>
+                <optgroup label="Grupo 2">
+                    <option value="Opção 3">Ubatuba</option>
+                    <option value="Opção 4">Mato Grosso</option>
+                </optgroup>
+            </select><br><br>
+            
+            <input type="checkbox" id="termos" required>
+            <label for="termos">Aceito os termos e condições</label><br><br>
+            
+            <input type="file" id="arquivo">
+        
+        <br><input type="submit" value="Enviar">
+        <input type="reset" value="resetar">
+        <br>
+        <center><a href="intex.html"> Página principal</a></center>
+        <center><p>ir para <a href="balass.html">Balas</a></p></center>
+        <center><p>ir para <a href="salgadoss.html">Salgados</a></p></center>
+
+
+        </form>
+    </section>
+    </div>
+</body>
+</html>

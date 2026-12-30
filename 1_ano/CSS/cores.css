@@ -1,0 +1,30 @@
+h1 {
+    font-family: Arial;
+    font-style: normal;
+    font-size: 50px;
+    color: rgb(163, 60, 1);
+      
+}
+
+h2 {
+    color:rgb(163, 60, 1)
+
+}
+
+a {
+    color:rgb(163, 60, 1)
+
+}
+
+p {
+    font-family: Verdana;
+    font-style:inherit;
+    color:rgb(163, 60, 1)
+}
+
+body {
+
+
+    background-color: rgb(255, 255, 255);
+}
+
