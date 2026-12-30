@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yugioh Characters</title>
+    <link rel="stylesheet" href="{{url_for ('static', filename="Pg3.css")}}">
+    <script src="{{url_for ('static', filename="script.js")}}"></script>
+</head>
+<body>
+    <h3>Protagonista:</h3>
+    <div class="card-container">
+        <div class="card">
+            <img src="{{url_for ('static', filename="Yuma.jpg")}}" alt="Yuma">
+            <div class="card-description">
+                <h3>Yuma</h3>
+                <p>Yuma Tsukumo (九十九 遊馬, Tsukumo Yūma) é o protagonista principal da série Yu-Gi-Oh! ZEXAL.</p>
+            </div>
+        </div>
+    <h3>Antagonista:</h3>
+    <div class="card-container">
+        <div class="card">
+            <img src="{{url_for ('static', filename="Reginald.jpg")}}" alt="Reginald">
+            <div class="card-description">
+                <h3>Reginald</h3>
+                <p>O Faraó de origem egípcia, Atem é um mestre de duelo que busca recuperar seus memórias perdidas e derrotar seu inimigo, Zorc Necrophades.</p>
+            </div>
+        </div>
+    </div>
+    <br><br><br>
+    <button class="back-button animated fadeInUp infinite">
+        <a href="Pg5">
+            <span class="label">Voltar</span>
+            <span class="arrow">&#8592;</span>
+        </a>
+    </button>
+    <button class="nav-button animated tada infinite">
+        <a href="Pg7" target="_blank" rel="noopener noreferrer">
+            <span class="label">Pg8</span>
+            <span class="arrow">→</span>
+        </a>
+    </button>
+</body>
+</html>

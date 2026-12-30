@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yugioh Characters</title>
+    <link rel="stylesheet" href="{{url_for ('static', filename="bonito.css")}}">
+    <script src="{{url_for ('static', filename="script.js")}}"></script>
+</head>
+<body>
+    <h3>Protagonista:</h3>
+    <div class="card-container">
+     <div class="card">
+            <img src="{{url_for ('static', filename="Yami.jpg")}}" alt="Yami yugi/Yugi">
+            <div class="card-description">
+                <h3>Yami Yugi/Yugi</h3>
+                <p>O Faraó de origem egípcia, Atem é um mestre de duelo que busca recuperar seus memórias perdidas e derrotar seu inimigo, Zorc Necrophades.</p>
+            </div>
+        </div>
+    </div>
+    <h3>Antagonista:</h3>
+    <div class="card-container">
+        <div class="card">
+            <img src="{{url_for ('static', filename="Seto.jpg")}}" alt="Seto">
+            <div class="card-description">
+                <h3>Seto</h3>
+                <p>Seto é dono da sua própria empresa multinacional e acionista desta chamada Corporação Kaiba. </p>
+            </div>
+        </div>
+    </div>
+    <br><br><br>
+    <button class="nav-button animated tada infinite">
+        <a href="Pg1" target="_blank" rel="noopener noreferrer">
+            <span class="label">Pg1</span>
+            <span class="arrow">→</span>
+        </a>
+    </button>
+</body>
+</html>

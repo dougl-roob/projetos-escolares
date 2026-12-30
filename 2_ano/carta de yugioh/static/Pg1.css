@@ -1,0 +1,264 @@
+body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url("https://i.pinimg.com/564x/0e/a4/f2/0ea4f27f1a6d34969652c5efc1a7e7fe.jpg "), url("https://i.pinimg.com/564x/7e/90/2c/7e902c08fa7f5afaaf0a1273a7155507.jpg"), url("https://i.pinimg.com/564x/8a/0e/72/8a0e7248024999878351e35c42818529.jpg");
+    background-position: center left, center center, center right;
+    background-repeat: no-repeat;
+    background-size: 40% 101%;
+    animation: background-animation 3s ease-in-out infinite;
+}
+
+@keyframes background-animation {
+    0% {
+        background-position: center left, center center, center right;
+    }
+    50% {
+        background-position: center right, center center, center left;
+    }
+    100% {
+        background-position: center left, center center, center right;
+    }
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #585858;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    width: 300px;
+    height: 400px;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card:hover {
+    animation: card-animation 3s ease-in-out infinite;
+    animation-play-state: running;
+}
+
+.card:not(:hover) {
+    animation-play-state: paused;
+}
+
+@keyframes card-animation {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(10deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(-10deg) scale(1);
+    }
+}
+
+.card img {
+    width: 150px;
+    height: 150px;
+    object-position: center;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    animation: image-animation 3s linear infinite;
+}
+
+.card:hover img {
+    animation: image-animation 3s linear infinite;
+}
+
+@keyframes image-animation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.card-description {
+    text-align: center;
+    padding: 0 16px;
+}
+
+.card-description:hover h3 {
+    animation: text-animation 3s ease-in-out infinite;
+}
+
+.card-description:hover p {
+    animation: text-animation 3s ease-in-out infinite;
+}
+
+@keyframes text-animation {
+    0% {
+        color: #ffffff;
+    }
+    50% {
+        color: #ff0000;
+    }
+    100% {
+        color: #ffffff;
+    }
+}
+
+.nav-button {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.25rem;
+    margin-top: 50px;
+}
+
+.nav-button:hover {
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-button a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-button span.label {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.nav-button span.arrow {
+    display: inline-block;
+    vertical-align: top;
+   padding-left: 10px;
+    font-size: 1.5rem;
+    margin-top: 3px;
+}
+
+.nav-button.animated {
+    animation: pulse-animation 1s ease-in-out infinite;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform:scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.nav-button.tada {
+    animation: tada-animation 1s ease-in-out infinite;
+}
+
+@keyframes tada-animation {
+    0% {
+        transform: scale(1);
+    }
+    10%, 90% {
+        transform: scale(1.1);
+    }
+    20%, 80% {
+        transform: rotateZ(3deg);
+    }
+    30%, 50%, 70% {
+        transform: rotateZ(-3deg);
+    }
+    40% {
+        transform: rotateZ(0deg);
+    }
+    100% {
+        transform: rotateZ(0deg);
+    }
+}
+
+.back-button {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.25rem;
+    margin-top: 50px;
+    animation: back-pulse-animation 1s ease-in-out infinite;
+}
+
+.back-button:hover {
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.back-button a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.back-button span.label {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.back-button span.arrow {
+    display: inline-block;
+    vertical-align: top;
+    padding-left: 10px;
+    font-size: 1.5rem;
+    margin-top: 3px;
+}
+
+@keyframes back-pulse-animation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 500px) {
+    .card {
+        width: 250px;
+        height: 350px;
+    }
+    .nav-button,
+    .back-button {
+        padding: 10px 15px;
+    }
+    .nav-button a,
+    .back-button a {
+        font-size: 1rem;
+    }
+    .nav-button span.arrow,
+    .back-button span.arrow {
+        font-size: 1.25rem;
+        margin-top: 1px;
+    }
+}

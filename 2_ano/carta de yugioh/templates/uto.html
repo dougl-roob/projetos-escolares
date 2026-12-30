@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duas Cartas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='syteles5.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card card-1">
+            <input class="card-toggle" id="card-toggle1" type="checkbox">
+            <div class="card__face card__face--front">
+                <img src="{{url_for('static',filename='Reginald.jpg')}}" alt="Yugi" class="card__image card__image--front">
+                <h2 class="card__title">Carta do Antaginista</h2>
+                <p class="card__description card__description--hidden ">
+                    Esta é a carta mais usada do Antagonista.
+                </p>
+                <label for="card-toggle1" class="card__button">Girar Carta</label>
+            </div>
+            <div class="card__face card__face--back">
+                <h2 class="card__title2">Dragão Vermelho Arquidemônio</h2>
+                <img src="{{url_for('static',filename='numer.webp')}}" alt="Protagonist" class="card__image" />
+                <p class="card__description card__description--hidden ">
+                    monstros com efeito quando é invocada é ativado.Esta é a carta mais usada do Reginaldo.
+                </p>
+                <br>
+                <label for="card-toggle1" class="card__button card__button-back">Voltar</label>
+            </div>
+        </div>
+        <div class="card card-2">
+            <input class="card-toggle" id="card-toggle2" type="checkbox">
+            <div class="card__face card__face--front">
+            <img src="{{url_for('static',filename='yuma.jpg')}}" alt="Yugi" class="card__image card__image--front">
+              <h2 class="card__title">Carta do Protagonista</h2>
+                <p class="card__description card__description--hidden ">
+                  Esta é a carta mais usada do Protagonista   
+                </p>
+                <label for="card-toggle2" class="card__button">Girar Carta</label>
+            </div>
+            <div class="card__face card__face--back">
+                <h2 class="card__title2">Dragão Poeira Estelar</h2>
+                <img src="{{url_for('static',filename='utop.webp')}}" alt="Protagonist" class="card__image" />
+                <p class="card__description card__description--hidden ">
+                    monstros com efeito quando é invocada é ativado.É usada pelo Yuma .
+              </p>
+              <br>
+              <br>
+                <label for="card-toggle2" class="card__button card__button-back">Voltar</label>
+            </div>
+        </div>
+    </div>
+    <br><br><br>
+    <button class="back-button animated fadeInUp infinite">
+        <a href="Pg6">
+            <span class="label">Voltar</span>
+            <span class="arrow">&#8592;</span>
+        </a>
+    </button>
+    <button class="nav-button animated tada infinite">
+        <a href="Pg8" target="_blank" rel="noopener noreferrer">
+            <span class="label">Pg3</span>
+            <span class="arrow">→</span>
+        </a>
+    </button>
+</body>
+</html>

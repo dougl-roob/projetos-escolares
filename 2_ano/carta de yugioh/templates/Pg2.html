@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yugioh Characters</title>
+    <link rel="stylesheet" href="{{url_for ('static', filename="Pg2.css")}}">
+    <script src="{{url_for ('static', filename="script.js")}}"></script>
+</head>
+<body>
+    <h3>Protagonista:</h3>
+    <div class="card">
+        <img src="{{url_for ('static', filename="Yusei.jpg")}}" alt="Yusei">
+        <div class="card-description">
+            <h3>Yusei</h3>
+            <p>Yusei Fudo tem 18 anos, é protagonista de Yu-Gi-Oh! 5D's e um dos Signatários. Ele é conhecido por seu estilo duelista gênio, a sua grande habilidade de duelo e sua personalidade fria e inteligente. Ele usa um Corredor de Duelo baseado numa bicicleta.</p>
+        </div>
+    </div>
+    <h3>Antagonista:</h3>
+    <div class="card">
+        <img src="{{url_for ('static', filename="Jack.jpg")}}" alt="Jack">
+        <div class="card-description">
+            <h3>Jack</h3>
+            <p>Jack Atlas é o antigo rival de Yusei Fudo, assim como um dos seus muitos amigos em Yu-Gi-Oh! 5D's, e eventualmente depois da primeira temporada, aparece como um deuteragonista. Jack foi um dos Signatários com as asas do Dragão Crimson em seu braço direito.</p>
+        </div>
+    </div>
+    <br><br><br>
+    <button class="back-button animated fadeInUp infinite">
+        <a href="Pg3">
+            <span class="label">Voltar</span>
+            <span class="arrow">&#8592;</span>
+        </a>
+    </button>
+    <button class="nav-button animated tada infinite">
+        <a href="Pg5" target="_blank" rel="noopener noreferrer">
+            <span class="label">Pg3</span>
+            <span class="arrow">→</span>
+        </a>
+    </button>
+</body>
+</html>
