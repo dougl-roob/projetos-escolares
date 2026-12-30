@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos Obtidos{% endblock titulo %}
+
+{% block conteudo %}
+<h1 style="text-align: center; color: white;">Meus Produtos Obtidos</h1>
+<br>
+
+<div class="row justify-content-center g-4">
+    {% if produtos %}
+        {% for produto in produtos %}
+            <div class="col-sm-6 col-md-3">
+                <div class="card shadow-sm card-custom-style">
+                    <img src="{{ url_for('static', filename='img/'+(produto.imagem or 'placeholder.png')) }}" class="card-img-top card-img-custom" alt="{{ produto.nome }}">
+                    <div class="card-body-custom">
+                        <h5 class="card-section-title">{{ produto.nome }}</h5>
+                        <hr>
+                        <div class="card-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Categoria</span>
+                                <span class="detail-value"><b>{{ produto.categorias }}</b></span>
+                            </div>
+                            <div class="detail-item detail-item-right">
+                                <span class="detail-label">Marca</span>
+                                <span class="detail-value"><b>{{ produto.marca }}</b></span>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="card-text-custom">{{ produto.descricao }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <h1 class="text-center" style="color: white;">Nenhum produto obtido até o momento.</h1>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+    
+{% block titulo %}Gerenciar Perfil{% endblock titulo %}
+
+{% block conteudo %}
+     <br>
+    <h1>Perfil</h1>
+    <div>
+        <form method="post" action="{{ url_for('processamento_perfil_editar') }}" class="crudPerfil">
+            <div class="row mb-2">
+                <div class="col-auto">
+                    <label for="nome_usuario" class="col-form-label">Nome:</label>
+                </div>
+                <div class="col">
+                    <input type="text" name="nome_usuario" id="nome_usuario" class="form-control" value="{{ usuario.nome }}">
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-auto">
+                    <label for="email_usuario" class="col-form-label">Email:</label>
+                </div>
+                <div class="col">
+                    <input type="email" name="email_usuario" id="email_usuario" class="form-control" readonly value="{{ usuario.email }}">
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-auto">
+                    <label for="senha_usuario" class="col-form-label">Senha:</label>
+                </div>
+                <div class="col">
+                    <input type="password" name="senha_usuario" id="senha_usuario" class="form-control" value="{{ usuario.senha }}">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-auto">
+                    <label for="confirmar_senha" class="col-form-label">Confirmar senha:</label>
+                </div>
+                <div class="col">
+                    <input type="password" name="confirmar_senha" id="confirmar_senha" class="form-control" value="{{ usuario.confSenha }}">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="editar">Editar</button>
+        </form>
+    </div>
+    <br>
+    <form action="{{ url_for('processamento_perfil_excluir') }}" class="crudPerfil" method="Post">
+        <button type="submit" class="btn btn-primary" id="excluirConta" onclick="return confirm('Deseja mesmo excluir sua conta?')">Excluir conta</button>
+    </form>
+
+    <style>
+        h1{
+            text-align: center; 
+            color: white;
+        }
+
+        div{
+            padding: 3px 5px;
+        }
+
+        button#editar{
+            background-color: #944cb9; 
+            border-radius: 10px; 
+            display: block; 
+            margin: 0 auto;
+        }
+
+        button#excluirConta{
+            background-color: #ff3535; 
+            border-radius: 10px; 
+            color: black; 
+            font-weight: bold; 
+            padding: 10px 20px; 
+            display: block; 
+            margin: 0 auto; 
+            white-space: nowrap;
+        }
+
+        form.crudPerfil{
+            background-color: #e8d1ff; 
+            margin: 0 11px; 
+            padding: 17px 12px; 
+            border-radius: 10px;
+        }
+    </style>
+{% endblock conteudo %}

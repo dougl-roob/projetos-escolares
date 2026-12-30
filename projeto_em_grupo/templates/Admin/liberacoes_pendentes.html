@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}Liberações Pendentes{% endblock titulo %}
+
+{% block conteudo %}
+<h2 style="text-align:center; color:white;">Produtos Aguardando Liberação</h2>
+<br>
+
+{% if produtos %}
+    <div class="row g-4 justify-content-center">
+        {% for produto in produtos %}
+            <div class="col-sm-6 col-md-4">
+                <div class="card p-3 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/'+(produto.imagem or 'placeholder.png')) }}" class="card-img-top" alt="{{ produto.nome }}">
+                    <div class="card-body">
+                        <h5>{{ produto.nome }}</h5>
+                        <p>{{ produto.descricao }}</p>
+                        <p><b>Categoria:</b> {{ produto.categorias }} • <b>Marca:</b> {{ produto.marca }}</p>
+                        <form action="{{ url_for('liberar_produto', id=produto.id) }}" method="post" style="display:inline;">
+                            <button class="btn btn-success" type="submit">Aprovar</button>
+                        </form>
+                        <form action="{{ url_for('processamento_excluir_produto', id=produto.id) }}" method="get" style="display:inline;">
+                            <button class="btn btn-danger" type="submit" onclick="return confirm('Deseja realmente rejeitar este produto?');">Rejeitar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <h4 style="text-align:center; color:white;">Não há produtos aguardando liberação.</h4>
+{% endif %}
+
+    <!-- Exibir mensagem flash-->  
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <ul class="list-unstyled">
+                {% for category,message in messages %}
+                    {% if category == 'success' %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert"> <!-- garente que se for 'sucess' o flash será verde -->
+                                <i class="bi bi-check-circle-fill"></i>
+                                {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    {% else %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert"> <!-- garente que se for 'danger' o flash será vermelho -->
+                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+{% endblock %}

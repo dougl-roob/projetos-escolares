@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Meus Interesses{% endblock titulo %}
+
+{% block conteudo %}
+
+    <br>
+    <h1>Meus interesses</h1>
+    <hr>
+    <div class="table-responsive">
+        {% if produtosCadastrados and interesses %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Imagem</th>
+                        <th>Categoria</th>
+                        <th>Marca</th>
+                        <th>Tamanho</th>
+                        <th>Cor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for interesse in interesses %}
+                        {% if interesse.produto %}
+                            <tr>
+                                <td>
+                                    {% if interesse.produto.imagem %}
+                                        <img src="{{ url_for('static', filename='img/' + interesse.produto.imagem) }}" class="rounded-0">
+                                    {% else %}
+                                        <span>Sem imagem</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ interesse.produto.categorias }}</td>
+                                <td>{{ interesse.produto.marca }}</td>
+                                <td>{{ interesse.produto.tamanho }}</td>
+                                <td>{{ interesse.produto.cor }}</td>
+                                <td>
+                                    <div style="display: flex; justify-content: center; gap: 10px;">
+                                        <a href="{{ url_for('obter_produto', id=interesse.produto.id) }}"
+                                        class="btn-obter"
+                                        onclick="return confirm('Deseja realmente obter este produto?')">
+                                            Obter
+                                        </a>
+                                        <a href="{{ url_for('excluir_meuInteresse', id=interesse.id) }}"
+                                        class="btn vermelho"
+                                        onclick="return confirm('Deseja mesmo excluir seu pedido?')">
+                                            Excluir
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: gray;">
+                                    Produto removido ou indisponível.
+                                    <a href="{{ url_for('excluir_meuInteresse', id=interesse.id) }}" class="btn vermelho">Remover</a>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <h1 class="text-center" style="color: white;">Nenhum produto adicionado.</h1>
+        {% endif %}
+    </div>
+
+    <style>
+        h1{
+            text-align: center; 
+            color: white;
+        }
+
+        hr{
+            border-top: 3px dashed white;
+        }
+
+        .table-responsive{
+            padding: 0 0.2%;
+        }
+
+        .table thead tr th{
+            background-color: #954cba !important;
+            color: white;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 21px;
+        }
+
+        .table tbody tr td{
+            background-color: #f6e6f6 !important;
+            color: black;
+            font-weight: bold;
+            border-top: 3px solid #954cba;
+            border-bottom: 10px solid #954cba;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        .table tbody tr:hover td {
+            background-color: #e5baf0 !important;
+        }
+
+        .table tbody tr td img{
+            height: 71px;
+        }
+
+        .table tbody tr td:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+
+        .table tbody tr td:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+        a {
+            text-decoration: none !important;
+            color: black !important;
+        }
+    /* ... seu CSS existente ... */
+
+    /* Botões personalizados */
+    .btn.verde {
+        background-color: #28a745 !important; /* verde */
+        color: white !important;
+        font-weight: bold;
+        font-size: 17px;
+        border-radius: 5px;
+        padding: 5px 15px;
+        text-decoration: none !important;
+    }
+    .btn.verde:hover {
+        background-color: #218838 !important;
+        color: white !important;
+    }
+
+    .btn.vermelho {
+        background-color: #ff3535 !important; /* vermelho */
+        color: white !important;
+        font-weight: bold;
+        font-size: 17px;
+        border-radius: 5px;
+        padding: 5px 15px;
+        text-decoration: none !important;
+    }
+    .btn.vermelho:hover {
+        background-color: #e60000 !important;
+        color: white !important;
+    }
+</style>
+
+    </style>
+
+{% endblock conteudo %}

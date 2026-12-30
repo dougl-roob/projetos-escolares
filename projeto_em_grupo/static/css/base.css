@@ -1,0 +1,274 @@
+/* --- ESTILO BASE --- */
+body {
+    background-color: #954cba !important;
+    font-size: 18px !important;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Logo */
+.brand-logo {
+    max-width: 180px;
+}
+
+/* Cores de fundo do Menu */
+.bg-lilas {
+    background-color: #e8b1ff !important;
+}
+
+
+/* Campo de pesquisa */
+
+    /* Icone (lupa) */
+    .input-group-text.icone {
+        height: 43px;
+        width: 42px;
+        background-color: white !important;
+        border: none !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        margin: 0;
+    }.bi {
+        font-size: 1.3rem;
+        margin-left: .4rem;
+        margin-right: .6rem;
+        color: #666;
+    }
+
+    /* Search input - Input Buscar */
+    .search-input {
+        height: 42px;
+        border: none !important;
+        box-shadow: none;
+        padding-left: 0.5rem;
+    }.search-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 0.15rem rgba(166,77,255,0.15);
+    }
+
+
+    /* Campo de pesquisa alinhado à esquerda, próximo da logo */
+    .search-bar {
+        margin-left: 10px;
+        margin-right: auto;
+    }
+
+    /* Input com as Categorias dentro */
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: white;
+        width: 79%;
+        margin-left: 20px;
+    }
+
+    /* Botão Buscar */
+    .buscar {
+        height: 43px;
+        padding: 0 1rem;
+        margin: 0;
+        padding: 8px !important;
+        border-radius: 5px !important;
+        margin-right: 0 !important;
+    }
+
+
+    /* Responsivo em telas menores */
+    @media (max-width: 768px) {
+        .search-bar {
+            width: 100%;
+            order: 2 !important;
+        }
+        .search-box{
+            margin: 0;
+        }
+        .navbar-toggler {
+            order: 3 !important;
+        }
+    }
+    /* Responsividade em telas maiores */
+    @media (min-width: 992px) {
+        .search-bar {
+            max-width: none !important;
+            flex-grow: 1 !important;
+        }
+        .search-bar .input-group {
+            width: 100% !important;
+        }
+        .search-box{
+            margin: 0;
+        }
+    }
+
+/* Botão lilás */
+.btn-lilas {
+    background-color: #954cba;
+    border-radius: 7px;
+    border: none;
+    color: white !important;
+    cursor: pointer;
+    transition: 0.3s;
+}.btn-lilas:focus,
+.btn-lilas:hover {
+    text-decoration: none;
+    color: #333;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* Espaçamento e responsividade do form de busca */
+.navbar-search {
+    gap: .5rem;
+    width: 100%;
+    align-items: baseline;
+}
+
+form[role="search"] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Espaço entre o input-group e o botão */
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+}
+
+/* Tornando a área do form compacta em telas grandes */
+@media (min-width: 992px) {
+    .navbar .container-fluid {
+        align-items: center;
+    }
+    .navbar .form-inline {
+        margin-left: 1rem;
+    }
+}
+
+
+/* Links */
+a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+/* Links dentro do botão (para manter o estilo do seu html original) */
+.btn-lilas a {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+/* Pagina Logada */
+.btn-adicionar {
+    background-color: #28a745;       /* verde */
+    border: 2px solid #218838;       /* verde mais escuro na borda */
+    border-radius: 50px;             /* bordas ovais */
+    color: white !important;
+    padding: 6px 16px;               /* mesma altura dos outros botões */
+    align-self: center;
+    font-weight: normal;              /* sem negrito */
+    height: 38px;                     /* mesma altura dos outros botões */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}.btn-adicionar:hover {
+    background-color: #218838;       /* escurece ao passar o mouse */
+    border-color: #1e7e34;
+    cursor: pointer;
+}
+
+.btn-adicionar{
+    color: white !important;
+}
+
+.sacola-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;               /* tamanho do círculo */
+    height: 45px;
+    border: 2px solid #38bd55;   /* borda branca do círculo */
+    border-radius: 50%;        /* transforma em círculo */
+    font-size: 1.5rem;         /* tamanho do ícone */
+    transition: 0.3s;
+}.sacola-circle i {
+    color: #38bd55 !important;  /* cor do ícone */
+}.sacola-circle:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* efeito sutil ao passar o mouse */
+    cursor: pointer;
+}
+
+/* Card geral */
+.card {
+    width: 100%; /* ocupa toda a coluna */
+    background-color: #e8b1ff;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-body .card-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #4b1a75;
+}
+
+.card-body p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.card-body p b {
+    color: #954cba;
+}
+
+.card-body hr {
+    border-top: 1px solid #954cba;
+    margin: 8px 0;
+}
+
+/* Botão Obter */
+.btn-obter {
+    background-color: #954cba;
+    border-radius: 7px;
+    border: none;
+    color: white !important;
+    margin-right: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 6px 30px;      /* aumenta a altura e largura do botão */
+    font-size: 1.1rem;       /* aumenta o tamanho da fonte */
+}
+
+.btn-obter:focus,
+.btn-obter:hover {
+    text-decoration: none;
+    color: #333;
+    outline: none;
+    box-shadow: none;
+}
+

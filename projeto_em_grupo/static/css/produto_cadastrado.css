@@ -1,0 +1,53 @@
+h1{
+    text-align: center; 
+    color: white;
+}
+
+hr{
+    border-top: 3px dashed white;
+}
+
+.table-responsive{
+    padding: 0 0.2%;
+}
+
+.table thead tr th{
+    background-color: #954cba !important;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 21px;
+}
+
+.table tbody tr td{
+    background-color: #f6e6f6 !important;
+    color: black;
+    font-weight: bold;
+    border-top: 3px solid #954cba;
+    border-bottom: 10px solid #954cba;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 20px;
+}
+
+.table tbody tr:hover td {
+    background-color: #e5baf0 !important;
+}
+
+.table tbody tr td img{
+    height: 71px !important;
+}
+
+.table tbody tr td:first-child {
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.table tbody tr td:last-child {
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+body {
+    background-color: black !important;
+}
