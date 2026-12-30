@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Jogos em Destaque</h2>
+    </div>
+</div>
+
+<div id="carouselJogosDestaque" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        {% set chunk_size = 3 %}
+        {% for i in range(0, jogos|length, chunk_size) %}
+        <div class="carousel-item {% if i == 0 %}active{% endif %}">
+            <div class="row">
+                {% for jogo in jogos[i:i+chunk_size] %}
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title">{{ jogo.titulo }}</h5>
+                        </div>
+                        <img src="{{ url_for('static', filename='uploads/' ~ jogo.imagem) }}" class="card-img-top" alt="Imagem do jogo {{ jogo.titulo }}">
+                        <div class="card-body">
+                            <p class="card-text"><strong>Desenvolvedor:</strong> {{ jogo.desenvolvedor }}</p>
+                            <p class="card-text"><strong>Ano:</strong> {{ jogo.ano }}</p>
+                            <p class="card-text"><strong>Avaliação:</strong> 
+                                {% for i in range(5) %}
+                                    {% if i < jogo.avaliacao %}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    {% else %}
+                                        <i class="bi bi-star text-warning"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                ({{ "%.1f"|format(jogo.avaliacao) }})
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{{ url_for('detalhes_jogo', id=jogo.id) }}" class="btn btn-primary">Ver Mais</a>
+                            {% if 'usuario_logado' in session %}
+                                {% if jogo.destaque %}
+                                    <form action="{{ url_for('remover_destaque', id=jogo.id) }}" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-warning" onclick="return confirm('Tem certeza que deseja remover este jogo dos destaques?')">Remover Destaque</button>
+                                    </form>
+                                {% else %}
+                                    <form action="{{ url_for('marcar_destaque', id=jogo.id) }}" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-success">Destacar</button>
+                                    </form>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselJogosDestaque" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselJogosDestaque" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
+    </button>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h3>Novidades</h3>
+        <p>Confira os últimos lançamentos adicionados ao nosso acervo!</p>
+        <a href="{{ url_for('list_jogos') }}" class="btn btn-secondary">Ver todos os jogos</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title">Adicionar Novo Jogo</h2>
+            </div>
+            <div class="card-body">
+                <form onsubmit="addJogo(event)" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título:</label>
+                        <input type="text" id="titulo" name="titulo" class="form-control" required>
+                        <div class="invalid-feedback">Por favor, informe o título do jogo.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="desenvolvedor" class="form-label">Desenvolvedor:</label>
+                        <input type="text" id="desenvolvedor" name="desenvolvedor" class="form-control" required>
+                        <div class="invalid-feedback">Por favor, informe o desenvolvedor.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="ano" class="form-label">Ano de Lançamento:</label>
+                            <input type="number" id="ano" name="ano" class="form-control" required min="1950" max="2100">
+                            <div class="invalid-feedback">Ano inválido.</div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="genero" class="form-label">Gênero:</label>
+                            <select id="genero" name="genero" class="form-select" required>
+                                <option value="" selected disabled>Selecione...</option>
+                                <option value="Ação">Ação</option>
+                                <option value="Aventura">Aventura</option>
+                                <option value="RPG">RPG</option>
+                                <option value="Estratégia">Estratégia</option>
+                                <option value="Esportes">Esportes</option>
+                                <option value="Corrida">Corrida</option>
+                                <option value="FPS">FPS</option>
+                                <option value="Luta">Luta</option>
+                                <option value="Simulação">Simulação</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                            <div class="invalid-feedback">Por favor, selecione um gênero.</div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="classificacao" class="form-label">Classificação Indicativa:</label>
+                            <select id="classificacao" name="classificacao" class="form-select" required>
+                                <option value="L">Livre</option>
+                                <option value="10">10+</option>
+                                <option value="12">12+</option>
+                                <option value="14">14+</option>
+                                <option value="16">16+</option>
+                                <option value="18">18+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="sinopse" class="form-label">Sinopse:</label>
+                        <textarea id="sinopse" name="sinopse" class="form-control" rows="4" required></textarea>
+                        <div class="invalid-feedback">Por favor, informe a sinopse do jogo.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="idioma" class="form-label">Idioma:</label>
+                            <input type="text" id="idioma" name="idioma" class="form-control" required>
+                            <div class="invalid-feedback">Por favor, informe o idioma.</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="plataforma" class="form-label">Plataforma:</label>
+                            <select id="plataforma" name="plataforma" class="form-select" required>
+                                <option value="" selected disabled>Selecione...</option>
+                                <option value="PC">PC</option>
+                                <option value="PlayStation">PlayStation</option>
+                                <option value="Xbox">Xbox</option>
+                                <option value="Nintendo Switch">Nintendo Switch</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Multiplataforma">Multiplataforma</option>
+                            </select>
+                            <div class="invalid-feedback">Por favor, selecione uma plataforma.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="avaliacao" class="form-label">Avaliação (0-5):</label>
+                        <input type="number" id="avaliacao" name="avaliacao" class="form-control" 
+                               min="0" max="5" step="0.1" required>
+                        <div class="invalid-feedback">Avaliação deve ser entre 0 e 5.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imagem" class="form-label">Imagem do Jogo:</label>
+                        <input type="file" id="imagem" name="imagem" class="form-control" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Adicionar Jogo</button>
+                    <a href="{{ url_for('list_jogos') }}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Validação do formulário
+(function () {
+  'use strict'
+  
+  var forms = document.querySelectorAll('.needs-validation')
+  
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+</script>
+
+<script>
+function addJogo(event) {
+    event.preventDefault();
+    const form = event.target;
+    if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+    }
+    const formData = new FormData(form);
+    const data = {};
+    for (let [key, value] of formData.entries()) {
+        data[key] = value;
+    }
+    fetch('/api/jogos', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.id) {
+            alert('Jogo adicionado com sucesso!');
+            window.location.href = '/listJogos';
+        } else {
+            alert('Erro: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        alert('Erro ao adicionar jogo.');
+    });
+}
+</script>
+{% endblock %}

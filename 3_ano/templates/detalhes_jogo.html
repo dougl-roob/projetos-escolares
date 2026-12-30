@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="card-title">{{ jogo.titulo }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='uploads/' ~ jogo.imagem) }}" 
+                             alt="Capa do Jogo" class="img-fluid rounded">
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <h4>Informações do Jogo</h4>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item">
+                                <strong>Desenvolvedor:</strong> {{ jogo.desenvolvedor }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Ano de Lançamento:</strong> {{ jogo.ano }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Gênero:</strong> {{ jogo.genero }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Classificação Indicativa:</strong> 
+                                {% if jogo.classificacao == 'L' %}Livre
+                                {% elif jogo.classificacao == '10' %}10+
+                                {% elif jogo.classificacao == '12' %}12+
+                                {% elif jogo.classificacao == '14' %}14+
+                                {% elif jogo.classificacao == '16' %}16+
+                                {% else %}18+{% endif %}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Idioma:</strong> {{ jogo.idioma }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Plataforma:</strong> {{ jogo.plataforma }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Avaliação Média:</strong> {{ '%.1f'|format(media_avaliacao) }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h4>Sinopse</h4>
+                        <p class="lead">{{ jogo.sinopse }}</p>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12 d-flex justify-content-between">
+                        <a href="{{ url_for('list_jogos') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Voltar para lista
+                        </a>
+                        {% if 'usuario_logado' in session and session['usuario_logado']['perfil'] in ['usuario', 'admin'] %}
+                            <div>
+                                <a href="{{ url_for('edit_jogo', id=jogo.id) }}" class="btn btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <form action="{{ url_for('delete_jogo', id=jogo.id) }}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este jogo?');">
+                                        <i class="bi bi-trash"></i> Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr>
+                <h3>Comentários</h3>
+                {% if comentarios %}
+                    <ul class="list-group mb-3">
+                        {% for comentario in comentarios %}
+                            <li class="list-group-item">
+                                <strong>{{ comentario.nome }}</strong> - Avaliação: {{ comentario.avaliacao }}<br>
+                                {{ comentario.texto }}
+                                {% if 'usuario_logado' in session and session['usuario_logado']['email'] == comentario.email %}
+                                    <form action="{{ url_for('excluir_comentario', id_comentario=comentario.id) }}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir este comentário?');">Excluir</button>
+                                    </form>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Nenhum comentário ainda.</p>
+                {% endif %}
+
+                {% if 'usuario_logado' in session and session['usuario_logado']['perfil'] in ['avaliador', 'admin'] %}
+<form action="{{ url_for('adicionar_comentario', id_jogo=jogo.id) }}" method="post">
+                    <div class="mb-3">
+                        <label for="texto" class="form-label">Comentário:</label>
+                        <textarea class="form-control" id="texto" name="texto" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="avaliacao" class="form-label">Avaliação (0 a 10):</label>
+                        <input type="number" class="form-control" id="avaliacao" name="avaliacao" min="0" max="10" step="0.1" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Enviar Comentário</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

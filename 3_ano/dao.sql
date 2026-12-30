@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS gamehub;
+
+USE gamehub;
+
+CREATE TABLE IF NOT EXISTS jogos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    desenvolvedor VARCHAR(100) NOT NULL,
+    ano INT NOT NULL,
+    genero VARCHAR(50) NOT NULL,
+    sinopse TEXT NOT NULL,
+    idioma VARCHAR(50) NOT NULL,
+    plataforma VARCHAR(50) NOT NULL,
+    classificacao VARCHAR(10) NOT NULL,
+    avaliacao DECIMAL(3,1) NOT NULL,
+    imagem VARCHAR(255) DEFAULT NULL,
+    destaque BOOLEAN DEFAULT FALSE,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    email VARCHAR(100) PRIMARY KEY,
+    senha VARCHAR(100) NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    perfil VARCHAR(50) NOT NULL DEFAULT 'usuario'
+);
+
+CREATE TABLE IF NOT EXISTS comentarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_jogo INT NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    texto TEXT NOT NULL,
+    avaliacao INT NOT NULL,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_jogo) REFERENCES jogos(id) ON DELETE CASCADE,
+    FOREIGN KEY (email) REFERENCES usuarios(email)
+);

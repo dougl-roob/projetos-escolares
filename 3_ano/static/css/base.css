@@ -1,0 +1,111 @@
+
+.navbar {
+    transition: background-color 0.5s ease;
+}
+
+.navbar.dark-mode {
+    background-color: #1f1f1f !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    transition: color 0.3s ease;
+}
+
+.navbar.dark-mode .nav-link,
+.navbar.dark-mode .navbar-brand {
+    color: #e0e0e0 !important;
+}
+
+.navbar.dark-mode .nav-link:hover {
+    color: #a0a0a0 !important;
+}
+
+.navbar .nav-link:hover {
+    color: #667eea;
+    transition: color 0.3s ease;
+}
+
+footer {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+footer.dark-mode {
+    background-color: #1f1f1f !important;
+    color: #e0e0e0 !important;
+}
+
+/* Dark mode toggle button styles */
+#darkModeToggle {
+    background: #667eea;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    width: 48px;
+    height: 48px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    margin-left: 10px;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+#darkModeToggle:hover {
+    background: #5a67d8;
+    transform: scale(1.1);
+}
+
+/* Button animations */
+.btn-primary {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #5a67d8;
+    box-shadow: 0 0 10px #5a67d8;
+}
+
+/* Alert fade-in animation */
+.alert {
+    animation: fadeIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Table row hover */
+.table-hover tbody tr:hover {
+    background-color: #000000;
+    transition: background-color 0.3s ease;
+}
+
+/* Smooth page content fade-in */
+.container.mt-4 {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+}
+
+/* Link hover effect */
+a.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+a.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: -100%;
+    background-color: #667eea;
+    transition: left 0.3s ease;
+}
+
+a.nav-link:hover::after {
+    left: 0;
+}

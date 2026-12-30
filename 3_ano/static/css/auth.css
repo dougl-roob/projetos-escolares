@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+    overflow: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+    background-color: #000000;
+}
+
+
+
+.container {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 360px;
+    animation: fadeIn 1s ease forwards;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+
+
+h1 {
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: #4a4a4a;
+    text-align: center;
+    transition: color 0.5s ease;
+}
+
+body.dark-mode h1 {
+    color: #ddd;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+body.dark-mode form label {
+    color: #ccc;
+}
+
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.5s ease, color 0.5s ease;
+    background: #fff;
+    color: #333;
+}
+
+
+form input[type="email"]:focus,
+form input[type="password"]:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.6);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #666;
+    transition: color 0.5s ease;
+}
+
+body.dark-mode p {
+    color: #ccc;
+}
+
+p a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+p a:hover {
+    color: #5a67d8;
+}
+
+body.dark-mode p a {
+    color: #9ab7ff;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+ul li {
+    background: #ffe6e6;
+    color: #cc0000;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    animation: slideIn 0.5s ease forwards;
+}
+
+body.dark-mode ul li {
+    background: #660000;
+    color: #ff9999;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideIn {
+    from {opacity: 0; transform: translateX(-20px);}
+    to {opacity: 1; transform: translateX(0);}
+}
+
+/* Dark mode toggle button */
+.toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #667eea;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    z-index: 1000;
+}
+
+.toggle-btn:hover {
+    background: #5a67d8;
+}

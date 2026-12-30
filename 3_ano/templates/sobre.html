@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>Sobre o Sistema</h2>
+            </div>
+            <div class="card-body">
+                <h3>GameHub - Sistema de Gerenciamento de Jogos</h3>
+                <p class="lead">Este sistema permite o gerenciamento completo de um acervo de jogos eletrônicos.</p>
+                
+                <h4 class="mt-4">Funcionalidades</h4>
+                <ul>
+                    <li>Cadastro de novos jogos com informações completas</li>
+                    <li>Visualização de todos os jogos cadastrados</li>
+                    <li>Edição de informações dos jogos</li>
+                    <li>Exclusão de jogos do sistema</li>
+                    <li>Destaque de jogos especiais na página inicial</li>
+                    <li>Sistema de busca por título, desenvolvedor ou gênero</li>
+                    <li>Controle de acesso para operações privilegiadas</li>
+                </ul>
+                
+                <h4 class="mt-4">Tecnologias Utilizadas</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul>
+                            <li>Python com Flask para o backend</li>
+                            <li>MySQL para armazenamento dos dados</li>
+                            <li>Bootstrap 5 para a interface do usuário</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul>
+                            <li>HTML5 e Jinja2 para templates</li>
+                            <li>CSS3 para estilização adicional</li>
+                            <li>JavaScript para interatividade</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
