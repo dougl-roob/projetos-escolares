@@ -1,0 +1,16 @@
+# Ambientes Virtuais (Python)
+2_ano/Lib/
+2_ano/Scripts/
+2_ano/pyvenv.cfg
+**/__pycache__/
+*.pyc
+
+# Node
+**/node_modules/
+package-lock.json
+
+# Sistema / IDEs
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
