@@ -34,13 +34,3 @@ Desenvolvi todo o aplicativo individualmente, desde a estruturação dos compone
    npx expo start
    ```
 4. Utilize o app "Expo Go" no celular para visualizar o projeto.
-
----
-
-### 🎙️ Para a sua entrevista (Dica de 30s)
-"Desenvolvi uma Pokédex mobile utilizando React Native e Expo. O objetivo era aprender a criar interfaces mobile e integrar dados externos via API. Foi um desafio interessante aprender o fluxo de dados em componentes React e como adaptar a interface para um ambiente mobile, garantindo uma boa experiência de navegação."
-
-### ❓ Perguntas que podem te fazer:
-1. **Qual a vantagem de usar o Expo em vez de criar o projeto puramente em React Native CLI?**
-2. **Como você lidou com o estado dos componentes ao carregar os dados da API?**
-3. **Como você faria para implementar uma barra de busca (pesquisa) nessa lista?**

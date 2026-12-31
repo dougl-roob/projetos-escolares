@@ -34,13 +34,3 @@ Minha parte foi dedicada ao **módulo de administrador** do site. Foi isso que e
    python app.py
    ```
 4. Acesse `http://127.0.0.1:5000`.
-
----
-
-### 🎙️ Para a sua entrevista (Dica de 30s)
-"Participei deste projeto em grupo como responsável pelo módulo de administrador. Foi meu primeiro contato com desenvolvimento colaborativo e arquitetura MVC. Aprendi a integrar o meu código com a do resto do time, a seguir padrões de arquitetura e a trabalhar com componentes do sistema que não foram feitos por mim."
-
-### ❓ Perguntas que podem te fazer:
-1. **Como o seu módulo de admin se comunicava com o resto do sistema?**
-2. **Quais foram os maiores desafios de trabalhar com um grupo e como vocês organizaram o código?**
-3. **Qual foi a funcionalidade de admin que você gostaria de ter implementado mas ficou para depois?**

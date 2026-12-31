@@ -22,13 +22,3 @@ Desenvolvi este projeto individualmente do zero, realizando todo o design das in
 ## 🚀 Como rodar
 1. Acesse a pasta `HTML/` dentro deste diretório.
 2. Abra o arquivo `intex.html` em qualquer navegador moderno.
-
----
-
-### 🎙️ Para a sua entrevista (Dica de 30s)
-"Este foi meu primeiro projeto de front-end, onde criei um sistema de cardápio escolar. O foco foi aprender a estrutura semântica do HTML e como usar CSS para criar layouts responsivos e organizados, garantindo que o usuário conseguisse navegar facilmente entre o catálogo de produtos e a tela de cadastro."
-
-### ❓ Perguntas que podem te fazer:
-1. **Como você organizou o CSS para que todas as páginas tivessem um visual consistente?**
-2. **Qual foi a maior dificuldade ao usar Flexbox pela primeira vez?**
-3. **Por que você escolheu usar HTML semântico neste projeto?**

@@ -36,13 +36,3 @@ Desenvolvi este projeto individualmente, implementando toda a lógica do servido
 3. Acesse `http://127.0.0.1:5000`.
 
 *(Nota: Como o banco de dados depende de uma configuração local do MySQL, certifique-se de que o servidor esteja rodando ou que o `dao.sql` tenha sido importado).*
-
----
-
-### 🎙️ Para a sua entrevista (Dica de 30s)
-"Este projeto foi um marco no meu aprendizado, onde construí um sistema de gerenciamento de jogos completo. O foco foi a integração de back-end com banco de dados MySQL e SQLite, além de implementar autenticação de usuários e um CRUD completo. Foi onde aprendi a lidar com segurança, uploads de arquivos e como estruturar uma aplicação web profissional."
-
-### ❓ Perguntas que podem te fazer:
-1. **Por que você decidiu usar dois tipos de banco de dados (MySQL e SQLite)?**
-2. **Como você trataria a segurança contra ataques de SQL Injection neste código?**
-3. **Explique a diferença entre o seu Controller e o seu DAO (Data Access Object).**
