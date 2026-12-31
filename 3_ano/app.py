@@ -108,9 +108,9 @@ def login():
         cursor.close()
         connection.close()
 
-        if (email == 'admin@admin.com' and senha == 'admin123') or user:
-            nome = user['nome'] if user else 'Admin'
-            perfil = user['perfil'] if user else 'admin'
+        if user:
+            nome = user['nome']
+            perfil = user['perfil']
             session['usuario_logado'] = {'email': email, 'nome': nome, 'perfil': perfil}
             flash('Login realizado com sucesso!', 'success')
             return redirect(url_for('index'))
